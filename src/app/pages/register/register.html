@@ -1,0 +1,15 @@
+<div class="register-container">
+  <h2>Registracija</h2>
+
+  <input type="email" placeholder="Email" [(ngModel)]="email">
+
+  <input type="password" placeholder="Lozinka" [(ngModel)]="password">
+
+  <input type="password" placeholder="Potvrdi lozinku" [(ngModel)]="confirmPassword">
+
+  <button (click)="register()" [disabled]="isLoading">Registruj se</button>
+
+  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+
+  <p><a routerLink="/">Već imaš nalog? Prijavi se</a></p>
+</div>

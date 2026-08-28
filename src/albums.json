@@ -1,0 +1,10 @@
+{
+  "albums": {
+    "album1": { "title": "Midnight Waves", "genre": "Pop", "artist": "Luna Ray" },
+    "album2": { "title": "Electric Dreams", "genre": "Electronic", "artist": "Neon Sky" },
+    "album3": { "title": "Golden Echo", "genre": "Rock", "artist": "The Horizon" },
+    "album4": { "title": "Blue Horizon", "genre": "Jazz", "artist": "Milo Jazz" },
+    "album5": { "title": "Neon Nights", "genre": "Pop", "artist": "Ava Star" },
+    "album6": { "title": "Stone Cold", "genre": "Rock", "artist": "Iron Wolves" }
+  }
+}

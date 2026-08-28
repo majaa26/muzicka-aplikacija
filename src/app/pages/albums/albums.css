@@ -1,0 +1,80 @@
+h1 {
+  padding: 0 24px;
+  font-size: 28px;
+}
+
+label {
+  padding: 0 24px;
+  display: inline-block;
+  margin-top: 10px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+input[type="text"] {
+  margin: 0 24px;
+  width: calc(100% - 48px);
+  max-width: 400px;
+  display: block;
+}
+
+select {
+  margin: 5px 24px 20px;
+}
+
+.album-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 24px;
+}
+
+.album-card {
+  width: 220px;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f5f0ff 0%, #ede4fb 100%);
+  color: #2a2a2a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s;
+}
+
+.album-card:hover {
+  transform: translateY(-4px);
+}
+
+.album-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.album-card h2 a {
+  color: #2a2a2a;
+  text-decoration: none;
+}
+
+.album-card h2 a:hover {
+  color: #a855f7;
+}
+
+.album-card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.album-card button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.album-card button:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,35 @@
+<app-header></app-header>
+
+<h1>🎵 Albums</h1>
+
+<p *ngIf="isLoading">Učitavanje...</p>
+<p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+
+<input
+  type="text"
+  placeholder="Pretraži po nazivu ili izvođaču..."
+  [(ngModel)]="searchTerm">
+
+<label>Filter by genre:</label>
+<select [(ngModel)]="selectedGenre">
+  <option value="all">All</option>
+  <option value="Pop">Pop</option>
+  <option value="Rock">Rock</option>
+  <option value="Jazz">Jazz</option>
+  <option value="Electronic">Electronic</option>
+</select>
+
+<div class="album-container">
+  <div class="album-card"
+       *ngFor="let album of filteredAlbums()">
+
+    <h2><a [routerLink]="['/albums', album.id]">{{ album.title }}</a></h2>
+    <p>👤 {{ album.artist }}</p>
+    <p>🎶 {{ album.genre }}</p>
+
+    <button (click)="toggleWishlist(album)">
+      {{ wishlistService.isInWishlist(album) ? '💔 Remove' : '❤️ Wishlist' }}
+    </button>
+
+  </div>
+</div>

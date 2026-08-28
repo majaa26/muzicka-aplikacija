@@ -1,0 +1,36 @@
+.detail-container {
+  padding: 20px 24px;
+  max-width: 500px;
+}
+
+.detail-container h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.detail-container p {
+  font-size: 16px;
+  color: #ccc;
+  margin: 6px 0;
+}
+
+.detail-container button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.detail-container button:hover {
+  opacity: 0.9;
+}
+
+.detail-container a {
+  display: inline-block;
+  margin-top: 25px;
+}

@@ -1,0 +1,19 @@
+<app-header></app-header>
+
+<h1>❤️ My Wishlist</h1>
+
+<div *ngIf="wishlistService.getWishlist().length === 0">
+  <p>Your wishlist is empty.</p>
+</div>
+
+<div *ngFor="let album of wishlistService.getWishlist()" class="album-card">
+
+  <h2>{{ album.title }}</h2>
+  <p>👤 {{ album.artist }}</p>
+  <p>🎶 {{ album.genre }}</p>
+
+  <button (click)="removeFromWishlist(album)">
+    💔 Remove
+  </button>
+
+</div>

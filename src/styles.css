@@ -1,0 +1,37 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: #121212;
+  color: #eaeaea;
+}
+
+input, select {
+  padding: 10px 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #eaeaea;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #a855f7;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: #c084fc;
+}

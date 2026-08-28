@@ -1,0 +1,13 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <input type="email" placeholder="Email" [(ngModel)]="email">
+
+  <input type="password" placeholder="Password" [(ngModel)]="password">
+
+  <button (click)="login()" [disabled]="isLoading">Login</button>
+
+  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+
+  <p><a routerLink="/register">Nemaš nalog? Registruj se</a></p>
+</div>

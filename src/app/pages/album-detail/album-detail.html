@@ -1,0 +1,18 @@
+<app-header></app-header>
+
+<div class="detail-container">
+  <p *ngIf="isLoading">Učitavanje...</p>
+  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+
+  <div *ngIf="album">
+    <h1>{{ album.title }}</h1>
+    <p>👤 Izvođač: {{ album.artist }}</p>
+    <p>🎶 Žanr: {{ album.genre }}</p>
+
+    <button (click)="toggleWishlist()">
+      {{ wishlistService.isInWishlist(album) ? '💔 Ukloni iz liste želja' : '❤️ Dodaj u listu želja' }}
+    </button>
+  </div>
+
+  <p><a routerLink="/albums">← Nazad na albume</a></p>
+</div>

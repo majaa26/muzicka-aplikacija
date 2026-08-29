@@ -12,6 +12,13 @@
   <p>👤 {{ album.artist }}</p>
   <p>🎶 {{ album.genre }}</p>
 
+  <input
+    type="text"
+    placeholder="Dodaj belešku..."
+    [ngModel]="album.note"
+    #noteInput
+    (change)="saveNote(album, noteInput.value)">
+
   <button (click)="removeFromWishlist(album)">
     💔 Remove
   </button>

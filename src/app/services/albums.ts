@@ -9,6 +9,7 @@ export interface Album {
   title: string;
   artist: string;
   genre: string;
+  note?: string;
 }
 
 @Injectable({
@@ -20,18 +21,16 @@ export class AlbumService {
 
   getAlbums(): Observable<Album[]> {
     const token = this.authService.getToken();
-  const url = `${environment.rtdbUrl}/albums.json?auth=${token}`;
-  console.log('URL poziva:', url);
+    const url = `${environment.rtdbUrl}/albums.json?auth=${token}`;
 
-  return this.http.get<{ [key: string]: any }>(url).pipe(
-    map(response => {
-      console.log('RAW response u servisu:', response);
-      if (!response) return [];
-      return Object.keys(response).map(key => ({
-        id: key,
-        ...response[key]
-      }));
-    })
-  );
+    return this.http.get<{ [key: string]: any }>(url).pipe(
+      map(response => {
+        if (!response) return [];
+        return Object.keys(response).map(key => ({
+          id: key,
+          ...response[key]
+        }));
+      })
+    );
   }
 }

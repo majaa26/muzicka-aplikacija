@@ -15,7 +15,6 @@ export class WishlistService {
 
   private getBaseUrl(): string {
     const uid = this.authService.getUid();
-    const token = this.authService.getToken();
     return `${environment.rtdbUrl}/users/${uid}/wishlist`;
   }
 
@@ -72,6 +71,21 @@ export class WishlistService {
     this.http.delete(url).subscribe({
       next: () => {
         this.wishlist = this.wishlist.filter(a => a.id !== album.id);
+        if (callback) callback();
+      }
+    });
+  }
+
+  updateNote(album: Album, note: string, callback?: () => void) {
+    const url = `${this.getBaseUrl()}/${album.id}.json?auth=${this.getToken()}`;
+    const data = { note: note };
+
+    this.http.patch(url, data).subscribe({
+      next: () => {
+        const found = this.wishlist.find(a => a.id === album.id);
+        if (found) {
+          found.note = note;
+        }
         if (callback) callback();
       }
     });

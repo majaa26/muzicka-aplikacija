@@ -9,7 +9,7 @@ export interface AuthResponse {
   email: string;
   refreshToken: string;
   expiresIn: string;
-  localId: string; // ovo je uid korisnika
+  localId: string; //uid korisnika
 }
 
 @Injectable({
@@ -21,7 +21,6 @@ export class AuthService {
   private uid: string | null = null;
 
   constructor(private http: HttpClient) {
-    // pri startu app-a, pokušaj da učitaš token iz localStorage
     this.idToken = localStorage.getItem('idToken');
     this.uid = localStorage.getItem('uid');
   }

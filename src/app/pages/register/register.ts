@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
@@ -17,7 +17,11 @@ export class Register {
   errorMessage: string = '';
   isLoading: boolean = false;
 
-  constructor(private router: Router, private authService: AuthService) {}
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   register() {
     this.errorMessage = '';
@@ -42,6 +46,7 @@ export class Register {
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = this.mapError(err.error?.error?.message);
+        this.cdr.detectChanges();
       }
     });
   }

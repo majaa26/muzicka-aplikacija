@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
@@ -16,7 +16,11 @@ export class Login {
   errorMessage: string = '';
   isLoading: boolean = false;
 
-  constructor(private router: Router, private authService: AuthService) {}
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   login() {
     this.errorMessage = '';
@@ -30,6 +34,7 @@ export class Login {
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = this.mapError(err.error?.error?.message);
+        this.cdr.detectChanges();
       }
     });
   }

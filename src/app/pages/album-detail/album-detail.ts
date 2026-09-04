@@ -1,6 +1,9 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { IonContent, IonButton, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { heartOutline, heart, arrowBackOutline } from 'ionicons/icons';
 import { AlbumService, Album } from '../../services/albums';
 import { WishlistService } from '../../services/wishlist';
 import { Header } from '../../shared/header/header';
@@ -8,7 +11,7 @@ import { Header } from '../../shared/header/header';
 @Component({
   selector: 'app-album-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header],
+  imports: [CommonModule, RouterModule, Header, IonContent, IonButton, IonIcon],
   templateUrl: './album-detail.html',
   styleUrl: './album-detail.css',
 })
@@ -23,7 +26,9 @@ export class AlbumDetail implements OnInit {
     private albumService: AlbumService,
     public wishlistService: WishlistService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    addIcons({ heartOutline, heart, arrowBackOutline });
+  }
 
   ngOnInit() {
     const albumId = this.route.snapshot.paramMap.get('id');

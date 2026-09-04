@@ -1,47 +1,30 @@
-.login-container, .register-container {
-  max-width: 380px;
-  margin: 80px auto;
-  padding: 30px;
-  background-color: #1a1a1a;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-  text-align: center;
+ion-input {
+  --background: #1e1e1e !important;
+  --color: #eaeaea !important;
+  --placeholder-color: #888 !important;
+  --border-color: #333 !important;
+  --highlight-color-focused: #a855f7 !important;
+  --border-radius: 10px;
+  --padding-start: 14px;
+  height: 48px;
 }
 
-.login-container h2, .register-container h2 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  background: linear-gradient(135deg, #a855f7, #ec4899);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+ion-input::part(native),
+ion-input::part(input),
+ion-input::part(input-wrapper),
+ion-input::part(native-wrapper) {
+  background: #1e1e1e !important;
+  color: #eaeaea !important;
 }
 
-.login-container input, .register-container input {
-  width: 100%;
-  margin-bottom: 12px;
+ion-input input {
+  background: #1e1e1e !important;
+  color: #eaeaea !important;
 }
-
-.login-container button, .register-container button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  background: linear-gradient(135deg, #a855f7, #ec4899);
-  color: white;
-  font-weight: 600;
-  font-size: 15px;
-  margin-top: 8px;
-}
-
-.login-container button:disabled, .register-container button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.login-container a, .register-container a {
-  display: inline-block;
-  margin-top: 15px;
-  font-size: 14px;
+ion-input::part(native):-webkit-autofill,
+ion-input::part(input):-webkit-autofill {
+  -webkit-text-fill-color: #eaeaea !important;
+  -webkit-box-shadow: 0 0 0px 1000px #1e1e1e inset !important;
+  box-shadow: 0 0 0px 1000px #1e1e1e inset !important;
+  transition: background-color 9999s ease-in-out 0s !important;
 }

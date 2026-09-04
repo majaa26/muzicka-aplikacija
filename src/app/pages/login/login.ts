@@ -1,14 +1,18 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { IonContent, IonButton, IonInput, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { mailOutline, lockClosedOutline, logInOutline } from 'ionicons/icons';
 import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, CommonModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, IonContent, IonButton, IonInput, IonIcon],
   templateUrl: './login.html',
+  styleUrl: './login.css',
 })
 export class Login {
   email: string = '';
@@ -20,7 +24,9 @@ export class Login {
     private router: Router,
     private authService: AuthService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    addIcons({ mailOutline, lockClosedOutline, logInOutline });
+  }
 
   login() {
     this.errorMessage = '';

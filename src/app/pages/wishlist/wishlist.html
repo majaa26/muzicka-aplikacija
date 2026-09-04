@@ -1,26 +1,48 @@
 <app-header></app-header>
 
-<h1>❤️ My Wishlist</h1>
+<ion-content style="--background: #121212;">
+  <div style="padding: 16px;">
 
-<div *ngIf="wishlistService.getWishlist().length === 0">
-  <p>Your wishlist is empty.</p>
-</div>
+    <h1 style="color: #eaeaea; margin: 0 0 16px;">❤️ Moja lista želja</h1>
 
-<div *ngFor="let album of wishlistService.getWishlist()" class="album-card">
+    <p *ngIf="wishlistService.getWishlist().length === 0" style="color: #999;">
+      Tvoja lista želja je prazna.
+    </p>
 
-  <h2>{{ album.title }}</h2>
-  <p>👤 {{ album.artist }}</p>
-  <p>🎶 {{ album.genre }}</p>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" size-md="4" size-lg="3" *ngFor="let album of wishlistService.getWishlist()">
+          <ion-card style="margin: 0; border-radius: 14px; background: #1e1e1e; border: 1px solid #333;">
+            <ion-card-header>
+              <ion-card-title style="font-size: 16px; color: #eaeaea;">{{ album.title }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p style="margin: 2px 0; color: #aaa; font-size: 13px;">👤 {{ album.artist }}</p>
+              <p style="margin: 2px 0 10px; color: #aaa; font-size: 13px;">🎶 {{ album.genre }}</p>
 
-  <input
-    type="text"
-    placeholder="Dodaj belešku..."
-    [ngModel]="album.note"
-    #noteInput
-    (change)="saveNote(album, noteInput.value)">
+              <ion-input
+                fill="outline"
+                placeholder="Dodaj belešku..."
+                [ngModel]="album.note"
+                #noteInput
+                (ionChange)="saveNote(album, noteInput.value ? noteInput.value.toString() : '')"
+                style="--background: #2a2a2a; --color: #eaeaea; --placeholder-color: #888; margin-bottom: 10px; font-size: 13px;">
+              </ion-input>
 
-  <button (click)="removeFromWishlist(album)">
-    💔 Remove
-  </button>
+              <ion-button
+                size="small"
+                expand="block"
+                color="danger"
+                (click)="removeFromWishlist(album)"
+                style="--border-radius: 20px; font-size: 12px;">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>
+                Ukloni
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
-</div>
+  </div>
+</ion-content>

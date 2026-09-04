@@ -1,15 +1,72 @@
-<div class="register-container">
-  <h2>Registracija</h2>
+<ion-content [fullscreen]="true" style="--background: #121212;">
+  <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px;">
 
-  <input type="email" placeholder="Email" [(ngModel)]="email">
+    <div style="width: 100%; max-width: 400px; background: #1a1a1a; padding: 32px 24px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 18px;">
 
-  <input type="password" placeholder="Lozinka" [(ngModel)]="password">
+      <div style="text-align: center;">
+        <h1 style="font-weight: 800; font-size: 28px; margin: 0; background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent;">
+          Registracija
+        </h1>
+      </div>
 
-  <input type="password" placeholder="Potvrdi lozinku" [(ngModel)]="confirmPassword">
+      <div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: #ccc; font-size: 13px; font-weight: 600;">
+          <ion-icon name="mail-outline" style="color: #a855f7; font-size: 16px;"></ion-icon>
+          <span>Email</span>
+        </div>
+       <ion-input
+  fill="outline"
+  type="email"
+  placeholder="tvoj@email.com"
+  autocomplete="off"
+  [(ngModel)]="email">
+</ion-input>
+      </div>
 
-  <button (click)="register()" [disabled]="isLoading">Registruj se</button>
+      <div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: #ccc; font-size: 13px; font-weight: 600;">
+          <ion-icon name="lock-closed-outline" style="color: #a855f7; font-size: 16px;"></ion-icon>
+          <span>Lozinka</span>
+        </div>
+       <ion-input
+  fill="outline"
+  type="password"
+  placeholder="••••••••"
+  autocomplete="new-password"
+  [(ngModel)]="password">
+</ion-input>
+      </div>
 
-  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+      <div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: #ccc; font-size: 13px; font-weight: 600;">
+          <ion-icon name="lock-closed-outline" style="color: #a855f7; font-size: 16px;"></ion-icon>
+          <span>Potvrdi lozinku</span>
+        </div>
+       <ion-input
+  fill="outline"
+  type="password"
+  placeholder="••••••••"
+  autocomplete="new-password"
+  [(ngModel)]="confirmPassword">
+</ion-input>
+      </div>
 
-  <p><a routerLink="/">Već imaš nalog? Prijavi se</a></p>
-</div>
+      <ion-button
+        expand="block"
+        (click)="register()"
+        [disabled]="isLoading || !email || !password || !confirmPassword"
+        style="font-weight: 600; --border-radius: 25px; height: 48px; --background: linear-gradient(135deg, #a855f7, #ec4899);">
+        <ion-icon slot="start" name="person-add-outline"></ion-icon>
+        Registruj se
+      </ion-button>
+
+      <p *ngIf="errorMessage" style="color: #f87171; font-size: 13px; text-align: center; margin: 0;">{{ errorMessage }}</p>
+
+      <p style="text-align: center; color: #999; font-size: 14px; margin: 0;">
+        Već imaš nalog?
+        <a routerLink="/" style="color: #c084fc; font-weight: 700; text-decoration: none;">Prijavi se</a>
+      </p>
+
+    </div>
+  </div>
+</ion-content>

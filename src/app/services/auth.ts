@@ -3,13 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+import { Preferences } from '@capacitor/preferences';
 
 export interface AuthResponse {
   idToken: string;
   email: string;
   refreshToken: string;
   expiresIn: string;
-  localId: string; //uid korisnika
+  localId: string;
 }
 
 @Injectable({
@@ -21,8 +22,14 @@ export class AuthService {
   private uid: string | null = null;
 
   constructor(private http: HttpClient) {
-    this.idToken = localStorage.getItem('idToken');
-    this.uid = localStorage.getItem('uid');
+    this.loadStoredAuth();
+  }
+
+  private async loadStoredAuth(): Promise<void> {
+    const tokenResult = await Preferences.get({ key: 'idToken' });
+    const uidResult = await Preferences.get({ key: 'uid' });
+    this.idToken = tokenResult.value;
+    this.uid = uidResult.value;
   }
 
   register(email: string, password: string): Observable<AuthResponse> {
@@ -47,18 +54,18 @@ export class AuthService {
     );
   }
 
-  logout(): void {
-    this.idToken = null;
-    this.uid = null;
-    localStorage.removeItem('idToken');
-    localStorage.removeItem('uid');
-  }
-
   private saveAuthData(res: AuthResponse): void {
     this.idToken = res.idToken;
     this.uid = res.localId;
-    localStorage.setItem('idToken', res.idToken);
-    localStorage.setItem('uid', res.localId);
+    Preferences.set({ key: 'idToken', value: res.idToken });
+    Preferences.set({ key: 'uid', value: res.localId });
+  }
+
+  async logout(): Promise<void> {
+    this.idToken = null;
+    this.uid = null;
+    await Preferences.remove({ key: 'idToken' });
+    await Preferences.remove({ key: 'uid' });
   }
 
   getToken(): string | null {

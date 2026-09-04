@@ -1,18 +1,31 @@
 <app-header></app-header>
 
-<div class="detail-container">
-  <p *ngIf="isLoading">Učitavanje...</p>
-  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+<ion-content style="--background: #121212;">
+  <div style="padding: 24px; max-width: 500px;">
 
-  <div *ngIf="album">
-    <h1>{{ album.title }}</h1>
-    <p>👤 Izvođač: {{ album.artist }}</p>
-    <p>🎶 Žanr: {{ album.genre }}</p>
+    <p *ngIf="isLoading" style="color: #ccc;">Učitavanje...</p>
+    <p *ngIf="errorMessage" style="color: #f87171;">{{ errorMessage }}</p>
 
-    <button (click)="toggleWishlist()">
-      {{ wishlistService.isInWishlist(album) ? '💔 Ukloni iz liste želja' : '❤️ Dodaj u listu želja' }}
-    </button>
+    <div *ngIf="album">
+      <h1 style="color: #eaeaea; font-size: 30px; margin-bottom: 8px;">{{ album.title }}</h1>
+      <p style="color: #aaa; font-size: 16px; margin: 6px 0;">👤 Izvođač: {{ album.artist }}</p>
+      <p style="color: #aaa; font-size: 16px; margin: 6px 0;">🎶 Žanr: {{ album.genre }}</p>
+
+      <ion-button
+        (click)="toggleWishlist()"
+        style="margin-top: 20px; --border-radius: 25px; --background: linear-gradient(135deg, #a855f7, #ec4899); font-weight: 600;">
+        <ion-icon slot="start" [name]="wishlistService.isInWishlist(album) ? 'heart' : 'heart-outline'"></ion-icon>
+        {{ wishlistService.isInWishlist(album) ? 'Ukloni iz liste želja' : 'Dodaj u listu želja' }}
+      </ion-button>
+    </div>
+
+    <ion-button
+      routerLink="/albums"
+      fill="clear"
+      style="margin-top: 25px; --color: #c084fc;">
+      <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+      Nazad na albume
+    </ion-button>
+
   </div>
-
-  <p><a routerLink="/albums">← Nazad na albume</a></p>
-</div>
+</ion-content>

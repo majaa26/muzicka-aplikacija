@@ -1,0 +1,57 @@
+<app-header></app-header>
+
+<ion-content style="--background: #121212;">
+  <div style="padding: 16px;">
+
+    <h1 style="color: #eaeaea; margin: 0 0 16px;">📂 Moje liste</h1>
+
+    <div style="display: flex; gap: 10px; margin-bottom: 20px; max-width: 420px;">
+      <ion-input
+        fill="outline"
+        placeholder="Naziv nove liste (npr. Lista za more)..."
+        [(ngModel)]="newListName"
+        style="--background: #1e1e1e; --color: #eaeaea; --placeholder-color: #888; flex: 1;">
+      </ion-input>
+      <ion-button (click)="createList()" style="--border-radius: 20px; --background: linear-gradient(135deg, #a855f7, #ec4899); flex-shrink: 0;">
+        <ion-icon slot="start" name="add-outline"></ion-icon>
+        Napravi
+      </ion-button>
+    </div>
+
+    <p *ngIf="isLoading" style="color: #ccc;">Učitavanje...</p>
+
+    <p *ngIf="!isLoading && listsService.getListsLocal().length === 0" style="color: #999;">
+      Nemaš nijednu listu. Napravi prvu iznad!
+    </p>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" size-md="4" size-lg="3" *ngFor="let list of listsService.getListsLocal()">
+          <ion-card style="margin: 0; border-radius: 14px; background: #1e1e1e; border: 1px solid #333;">
+            <ion-card-header>
+              <ion-card-title style="font-size: 16px;">
+                <a [routerLink]="['/lists', list.id]" style="color: #eaeaea; text-decoration: none;">
+                  <ion-icon name="folder-open-outline" style="color: #a855f7; vertical-align: middle; margin-right: 4px;"></ion-icon>
+                  {{ list.name }}
+                </a>
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p style="margin: 2px 0 10px; color: #aaa; font-size: 13px;">{{ albumCount(list) }} album(a)</p>
+              <ion-button
+                size="small"
+                expand="block"
+                color="danger"
+                (click)="deleteList(list)"
+                style="--border-radius: 20px; font-size: 12px;">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>
+                Obriši listu
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+</ion-content>

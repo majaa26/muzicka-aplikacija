@@ -29,5 +29,17 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/wishlist/wishlist').then(m => m.WishlistComponent),
     canActivate: [authGuard]
-  }
+  },
+  {
+  path: 'lists',
+  loadComponent: () =>
+    import('./pages/lists/lists').then(m => m.Lists),
+  canActivate: [authGuard]
+},
+{
+  path: 'lists/:id',
+  loadComponent: () =>
+    import('./pages/list-detail/list-detail').then(m => m.ListDetail),
+  canActivate: [authGuard]
+}
 ];

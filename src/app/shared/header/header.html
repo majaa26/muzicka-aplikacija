@@ -1,5 +1,29 @@
-<nav class="header">
-  <a routerLink="/albums">🎵 Albums</a>
-  <a routerLink="/wishlist">❤️ Wishlist</a>
-  <button (click)="logout()">🚪 Odjava</button>
-</nav>
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #1a1a1a; --border-color: #a855f7;">
+    <ion-title style="font-weight: 800; color: #eaeaea;">🎵 Muzička prodavnica</ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        routerLink="/albums"
+        routerLinkActive="nav-active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        style="--color: #eaeaea;">
+        <ion-icon slot="icon-only" name="musical-notes-outline"></ion-icon>
+      </ion-button>
+      <ion-button
+        routerLink="/wishlist"
+        routerLinkActive="nav-active"
+        style="--color: #eaeaea;">
+        <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
+      </ion-button>
+      <ion-button
+        routerLink="/lists"
+        routerLinkActive="nav-active"
+        style="--color: #eaeaea;">
+        <ion-icon slot="icon-only" name="list-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="logout()" style="--color: #ec4899;">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

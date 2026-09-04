@@ -1,35 +1,55 @@
 <app-header></app-header>
 
-<h1>🎵 Albums</h1>
+<ion-content style="--background: #121212;">
+  <div style="padding: 16px;">
 
-<p *ngIf="isLoading">Učitavanje...</p>
-<p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+    <ion-searchbar
+      placeholder="Pretraži po nazivu ili izvođaču..."
+      [(ngModel)]="searchTerm"
+      style="--background: #1e1e1e; --color: #eaeaea; --placeholder-color: #888; --icon-color: #a855f7;">
+    </ion-searchbar>
 
-<input
-  type="text"
-  placeholder="Pretraži po nazivu ili izvođaču..."
-  [(ngModel)]="searchTerm">
+    <ion-select
+      label="Žanr"
+      label-placement="stacked"
+      interface="popover"
+      [(ngModel)]="selectedGenre"
+      style="--background: #1e1e1e; --color: #eaeaea; --placeholder-color: #888; margin: 10px 0 16px; max-width: 220px; border-radius: 8px; padding: 8px 10px;">
+      <ion-select-option value="all">Svi žanrovi</ion-select-option>
+      <ion-select-option value="Pop">Pop</ion-select-option>
+      <ion-select-option value="Rock">Rock</ion-select-option>
+      <ion-select-option value="Jazz">Jazz</ion-select-option>
+      <ion-select-option value="Electronic">Electronic</ion-select-option>
+    </ion-select>
 
-<label>Filter by genre:</label>
-<select [(ngModel)]="selectedGenre">
-  <option value="all">All</option>
-  <option value="Pop">Pop</option>
-  <option value="Rock">Rock</option>
-  <option value="Jazz">Jazz</option>
-  <option value="Electronic">Electronic</option>
-</select>
+    <p *ngIf="isLoading" style="color: #ccc;">Učitavanje...</p>
+    <p *ngIf="errorMessage" style="color: #f87171;">{{ errorMessage }}</p>
 
-<div class="album-container">
-  <div class="album-card"
-       *ngFor="let album of filteredAlbums()">
-
-    <h2><a [routerLink]="['/albums', album.id]">{{ album.title }}</a></h2>
-    <p>👤 {{ album.artist }}</p>
-    <p>🎶 {{ album.genre }}</p>
-
-    <button (click)="toggleWishlist(album)">
-      {{ wishlistService.isInWishlist(album) ? '💔 Remove' : '❤️ Wishlist' }}
-    </button>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" size-md="4" size-lg="3" *ngFor="let album of filteredAlbums()">
+          <ion-card style="margin: 0; border-radius: 14px; background: #1e1e1e; border: 1px solid #333;">
+            <ion-card-header>
+              <ion-card-title style="font-size: 16px;">
+                <a [routerLink]="['/albums', album.id]" style="color: #eaeaea; text-decoration: none;">{{ album.title }}</a>
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p style="margin: 2px 0; color: #aaa; font-size: 13px;">👤 {{ album.artist }}</p>
+              <p style="margin: 2px 0 10px; color: #aaa; font-size: 13px;">🎶 {{ album.genre }}</p>
+              <ion-button
+                size="small"
+                expand="block"
+                (click)="toggleWishlist(album)"
+                style="--border-radius: 20px; --background: linear-gradient(135deg, #a855f7, #ec4899); font-size: 12px;">
+                <ion-icon slot="start" [name]="wishlistService.isInWishlist(album) ? 'heart' : 'heart-outline'"></ion-icon>
+                {{ wishlistService.isInWishlist(album) ? 'Ukloni' : 'Wishlist' }}
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
   </div>
-</div>
+</ion-content>

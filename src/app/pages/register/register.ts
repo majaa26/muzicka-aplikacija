@@ -1,14 +1,18 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { IonContent, IonButton, IonInput, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { mailOutline, lockClosedOutline, personAddOutline } from 'ionicons/icons';
 import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, CommonModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, IonContent, IonButton, IonInput, IonIcon],
   templateUrl: './register.html',
+  styleUrl: './register.css',
 })
 export class Register {
   email: string = '';
@@ -21,7 +25,9 @@ export class Register {
     private router: Router,
     private authService: AuthService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    addIcons({ mailOutline, lockClosedOutline, personAddOutline });
+  }
 
   register() {
     this.errorMessage = '';

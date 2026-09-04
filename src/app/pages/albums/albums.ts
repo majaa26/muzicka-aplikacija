@@ -2,6 +2,9 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { IonContent, IonSearchbar, IonSelect, IonSelectOption, IonGrid, IonRow, IonCol, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonButton, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { heartOutline, heart } from 'ionicons/icons';
 import { WishlistService } from '../../services/wishlist';
 import { AlbumService, Album } from '../../services/albums';
 import { Header } from '../../shared/header/header';
@@ -9,7 +12,12 @@ import { Header } from '../../shared/header/header';
 @Component({
   selector: 'app-albums',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header],
+  imports: [
+    CommonModule, FormsModule, RouterModule, Header,
+    IonContent, IonSearchbar, IonSelect, IonSelectOption,
+    IonGrid, IonRow, IonCol, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
+    IonButton, IonIcon
+  ],
   templateUrl: './albums.html',
   styleUrl: './albums.css',
 })
@@ -25,7 +33,9 @@ export class Albums implements OnInit {
     public wishlistService: WishlistService,
     private albumService: AlbumService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    addIcons({ heartOutline, heart });
+  }
 
   ngOnInit() {
     this.wishlistService.loadWishlist(() => this.cdr.detectChanges());
@@ -42,6 +52,10 @@ export class Albums implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  onSearchChange(event: any) {
+    this.searchTerm = event.detail.value || '';
   }
 
   filteredAlbums() {

@@ -1,0 +1,79 @@
+<app-header></app-header>
+
+<ion-content style="--background: #121212;">
+  <div style="padding: 16px;">
+
+    <p *ngIf="isLoading" style="color: #ccc;">Učitavanje...</p>
+
+    <div *ngIf="!isLoading && list">
+      <h1 style="color: #eaeaea; margin: 0 0 16px;">📂 {{ list.name }}</h1>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; max-width: 500px; align-items: flex-end;">
+        <ion-input
+          fill="outline"
+          placeholder="Naziv albuma"
+          [(ngModel)]="newTitle"
+          style="--background: #1e1e1e; --color: #eaeaea; --placeholder-color: #888; flex: 1; min-width: 140px;">
+        </ion-input>
+        <ion-input
+          fill="outline"
+          placeholder="Izvođač"
+          [(ngModel)]="newArtist"
+          style="--background: #1e1e1e; --color: #eaeaea; --placeholder-color: #888; flex: 1; min-width: 140px;">
+        </ion-input>
+        <ion-input
+          fill="outline"
+          placeholder="Žanr"
+          [(ngModel)]="newGenre"
+          style="--background: #1e1e1e; --color: #eaeaea; --placeholder-color: #888; flex: 1; min-width: 100px;">
+        </ion-input>
+        <ion-button (click)="addCustomAlbum()" style="--border-radius: 20px; --background: linear-gradient(135deg, #a855f7, #ec4899); flex-shrink: 0;">
+          <ion-icon slot="start" name="add-outline"></ion-icon>
+          Dodaj
+        </ion-button>
+      </div>
+
+      <p *ngIf="listAlbums().length === 0" style="color: #999;">Ova lista je prazna. Dodaj album iznad.</p>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6" size-md="4" size-lg="3" *ngFor="let album of listAlbums()">
+            <ion-card style="margin: 0; border-radius: 14px; background: #1e1e1e; border: 1px solid #333;">
+              <ion-card-header>
+                <ion-card-title style="font-size: 16px; color: #eaeaea;">{{ album.title }}</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <p style="margin: 2px 0; color: #aaa; font-size: 13px;">👤 {{ album.artist }}</p>
+                <p style="margin: 2px 0 10px; color: #aaa; font-size: 13px;">🎶 {{ album.genre }}</p>
+                <ion-button
+                  size="small"
+                  expand="block"
+                  color="danger"
+                  (click)="removeAlbum(album.id)"
+                  style="--border-radius: 20px; font-size: 12px;">
+                  <ion-icon slot="start" name="trash-outline"></ion-icon>
+                  Ukloni iz liste
+                </ion-button>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-button
+        (click)="deleteList()"
+        color="danger"
+        fill="outline"
+        style="margin-top: 24px; --border-radius: 20px;">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Obriši celu listu
+      </ion-button>
+    </div>
+
+    <ion-button routerLink="/lists" fill="clear" style="margin-top: 20px; --color: #c084fc;">
+      <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+      Nazad na liste
+    </ion-button>
+
+  </div>
+</ion-content>

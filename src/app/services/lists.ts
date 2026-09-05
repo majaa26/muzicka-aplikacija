@@ -128,4 +128,19 @@ export class ListsService {
     }
   });
 }
+
+updateAlbumInList(listId: string, albumId: string, title: string, artist: string, genre: string, callback?: () => void) {
+  const url = `${this.getBaseUrl()}/${listId}/albums/${albumId}.json?auth=${this.getToken()}`;
+  const data = { title, artist, genre };
+
+  this.http.put(url, data).subscribe({
+    next: () => {
+      const list = this.lists.find(l => l.id === listId);
+      if (list && list.albums && list.albums[albumId]) {
+        list.albums[albumId] = { id: albumId, title, artist, genre };
+      }
+      if (callback) callback();
+    }
+  });
+}
 }

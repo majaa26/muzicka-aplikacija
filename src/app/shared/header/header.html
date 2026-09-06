@@ -1,27 +1,29 @@
 <ion-header class="ion-no-border">
   <ion-toolbar style="--background: #1a1a1a; --border-color: #a855f7;">
-    <ion-title style="font-weight: 800; color: #eaeaea;">🎵 Muzička prodavnica</ion-title>
+    <div slot="start" style="display: flex; align-items: center; padding-left: 12px; font-weight: 800; color: #eaeaea; font-size: 14px; white-space: nowrap;">
+      🎵 Muzička aplikacija
+    </div>
     <ion-buttons slot="end">
       <ion-button
         routerLink="/albums"
         routerLinkActive="nav-active"
         [routerLinkActiveOptions]="{ exact: false }"
-        style="--color: #eaeaea;">
+        style="--color: #eaeaea; --padding-start: 6px; --padding-end: 6px;">
         <ion-icon slot="icon-only" name="musical-notes-outline"></ion-icon>
       </ion-button>
       <ion-button
         routerLink="/wishlist"
         routerLinkActive="nav-active"
-        style="--color: #eaeaea;">
+        style="--color: #eaeaea; --padding-start: 6px; --padding-end: 6px;">
         <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
       </ion-button>
       <ion-button
         routerLink="/lists"
         routerLinkActive="nav-active"
-        style="--color: #eaeaea;">
+        style="--color: #eaeaea; --padding-start: 6px; --padding-end: 6px;">
         <ion-icon slot="icon-only" name="list-outline"></ion-icon>
       </ion-button>
-      <ion-button (click)="logout()" style="--color: #ec4899;">
+      <ion-button (click)="logout()" style="--color: #ec4899; --padding-start: 6px; --padding-end: 6px;">
         <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
